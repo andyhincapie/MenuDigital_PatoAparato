@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Menú</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #faf7f2; color: #2d2d2d; line-height: 1.5; }
+    header { background: #c0392b; color: #fff; text-align: center; padding: 2rem 1rem; }
+    header h1 { font-size: 2rem; }
+    header p { opacity: .9; }
+    nav { position: sticky; top: 0; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.1); display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 1rem; z-index: 10; }
+    nav a { white-space: nowrap; padding: .4rem .9rem; border-radius: 999px; background: #f3e9e4; color: #c0392b; text-decoration: none; font-weight: 600; font-size: .9rem; }
+    nav a:hover { background: #c0392b; color: #fff; }
+    main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    section { margin-bottom: 2.5rem; scroll-margin-top: 70px; }
+    section h2 { font-size: 1.5rem; border-bottom: 3px solid #c0392b; display: inline-block; padding-bottom: .25rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    details { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); overflow: hidden; }
+    summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; }
+    summary::-webkit-details-marker { display: none; }
+    summary img { width: 100%; height: 160px; object-fit: cover; background: #eee; }
+    .info { padding: .8rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .info h3 { font-size: 1.05rem; }
+    .price { color: #c0392b; font-weight: 700; white-space: nowrap; }
+    .hint { font-size: .75rem; color: #888; }
+    .hint::after { content: "Ver detalles ▼"; }
+    details[open] .hint::after { content: "Ocultar ▲"; }
+    .details { padding: 0 1rem 1rem; font-size: .92rem; color: #555; }
+    .details p { margin-bottom: .5rem; }
+    .details h4 { font-size: .85rem; margin-top: .6rem; color: #2d2d2d; }
+    .details ul { margin: .3rem 0 0 1.1rem; }
+    .tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .7rem; }
+    .tag { background: #f3e9e4; color: #8e3b2e; border-radius: 999px; padding: .15rem .6rem; font-size: .75rem; }
+    footer { text-align: center; color: #888; font-size: .85rem; padding: 2rem 1rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nuestro Menú</h1>
+    <p>Toca un plato para ver sus detalles</p>
+  </header>
+
+  <nav id="nav"></nav>
+
+  <main id="menu"></main>
+
+  <footer>
+    <p>Precios incluyen impuestos · Consulta alergenos con nuestro personal</p>
+  </footer>
+
+  <script>
+    // ====== EDITA AQUÍ TU MENÚ ======
+    const menu = [
+      {
+        id: "entrantes",
+        nombre: "Entrantes",
+        productos: [
+          {
+            nombre: "Bruschetta clásica",
+            precio: 8500,
+            imagen: "https://placehold.co/600x400?text=Bruschetta",
+            descripcion: "Pan artesanal tostado con tomate fresco, albahaca y aceite de oliva virgen extra.",
+            ingredientes: ["Pan de masa madre", "Tomate", "Albahaca", "Ajo", "Aceite de oliva"],
+            alergenos: ["Gluten"],
+            tiempo: "10 min",
+            tags: ["Vegetariano"]
+          },
+          {
+            nombre: "Croquetas de jamón",
+            precio: 9000,
+            imagen: "https://placehold.co/600x400?text=Croquetas",
+            descripcion: "Croquetas cremosas de jamón ibérico con un toque de nuez moscada, crujientes por fuera.",
+            ingredientes: ["Jamón ibérico", "Bechamel", "Harina", "Leche", "Pan rallado"],
+            alergenos: ["Gluten", "Lácteos", "Huevo"],
+            tiempo: "15 min",
+            tags: []
+          }
+        ]
+      },
+      {
+        id: "principales",
+        nombre: "Platos principales",
+        productos: [
+          {
+            nombre: "Hamburguesa de la casa",
+            precio: 22000,
+            imagen: "https://placehold.co/600x400?text=Hamburguesa",
+            descripcion: "Carne de res a la parrilla, queso cheddar, cebolla caramelizada y salsa especial en pan brioche.",
+            ingredientes: ["Carne de res 200 g", "Cheddar", "Cebolla caramelizada", "Lechuga", "Pan brioche"],
+            alergenos: ["Gluten", "Lácteos", "Huevo", "Sésamo"],
+            tiempo: "20 min",
+            tags: ["Popular"]
+          },
+          {
+            nombre: "Risotto de champiñones",
+            precio: 24000,
+            imagen: "https://placehold.co/600x400?text=Risotto",
+            descripcion: "Arroz arborio cocinado lentamente con caldo de verduras, champiñones salteados y parmesano.",
+            ingredientes: ["Arroz arborio", "Champiñones", "Parmesano", "Vino blanco", "Caldo de verduras"],
+            alergenos: ["Lácteos", "Sulfitos"],
+            tiempo: "25 min",
+            tags: ["Vegetariano"]
+          }
+        ]
+      },
+      {
+        id: "postres",
+        nombre: "Postres",
+        productos: [
+          {
+            nombre: "Tiramisú",
+            precio: 10000,
+            imagen: "https://placehold.co/600x400?text=Tiramisu",
+            descripcion: "Clásico italiano con capas de bizcocho de café, mascarpone y cacao amargo.",
+            ingredientes: ["Mascarpone", "Café espresso", "Bizcochos de soletilla", "Huevo", "Cacao"],
+            alergenos: ["Gluten", "Lácteos", "Huevo"],
+            tiempo: "5 min",
+            tags: ["Vegetariano"]
+          }
+        ]
+      }
+    ];
+    // =================================
+
+    const nav = document.getElementById("nav");
+    const main = document.getElementById("menu");
+
+    menu.forEach(seccion => {
+      // Enlace de navegación
+      const link = document.createElement("a");
+      link.href = `#${seccion.id}`;
+      link.textContent = seccion.nombre;
+      nav.appendChild(link);
+
+      // Sección con sus productos
+      const sec = document.createElement("section");
+      sec.id = seccion.id;
+      sec.innerHTML = `
+        <h2>${seccion.nombre}</h2>
+        <div class="grid">
+          ${seccion.productos.map(p => `
+            <details>
+              <summary>
+                <img src="${p.imagen}" alt="${p.nombre}" loading="lazy">
+                <div class="info">
+                  <div>
+                    <h3>${p.nombre}</h3>
+                    <span class="hint"></span>
+                  </div>
+                  <span class="price">$${p.precio.toLocaleString("es-CO")}</span>
+                </div>
+              </summary>
+              <div class="details">
+                <p>${p.descripcion}</p>
+                <h4>Ingredientes</h4>
+                <ul>${p.ingredientes.map(i => `<li>${i}</li>`).join("")}</ul>
+                <h4>Alérgenos</h4>
+                <p>${p.alergenos.join(", ") || "Ninguno declarado"}</p>
+                <h4>Tiempo de preparación</h4>
+                <p>${p.tiempo}</p>
+                <div class="tags">
+                  ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+                </div>
+              </div>
+            </details>
+          `).join("")}
+        </div>
+      `;
+      main.appendChild(sec);
+    });
+  </script>
+</body>
+</html>
